@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kebs Protocol — Autonomous Commerce on Arc</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#080808;--surface:#111;--border:#1a1a1a;--accent:#00ff88;--accent2:#00b8ff;--text:#fff;--muted:#666;}
+body{background:var(--bg);color:var(--text);font-family:'Courier New',monospace;line-height:1.6;}
+a{color:inherit;text-decoration:none;}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:100;}
+.nav-logo{font-size:18px;font-weight:900;letter-spacing:-0.5px;}
+.nav-logo span{color:var(--accent);}
+.nav-links{display:flex;gap:24px;font-size:13px;color:var(--muted);}
+.nav-links a:hover{color:var(--accent);}
+.nav-cta{background:var(--accent);color:#000;padding:8px 18px;border-radius:6px;font-weight:700;font-size:13px;}
+
+/* HERO */
+.hero{padding:80px 24px 60px;text-align:center;max-width:640px;margin:0 auto;}
+.hero-badge{display:inline-block;background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.3);color:var(--accent);font-size:11px;padding:4px 12px;border-radius:20px;margin-bottom:24px;letter-spacing:1px;text-transform:uppercase;}
+.hero h1{font-size:42px;font-weight:900;line-height:1.1;margin-bottom:20px;letter-spacing:-1px;}
+.hero h1 span{color:var(--accent);}
+.hero p{font-size:16px;color:var(--muted);margin-bottom:36px;line-height:1.7;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:var(--accent);color:#000;padding:12px 28px;border-radius:8px;font-weight:700;font-size:14px;}
+.btn-outline{border:1px solid var(--border);color:var(--muted);padding:12px 28px;border-radius:8px;font-size:14px;}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin:0 24px;border-radius:12px;overflow:hidden;}
+.stat{background:var(--surface);padding:24px;text-align:center;}
+.stat-value{font-size:28px;font-weight:900;color:var(--accent);}
+.stat-label{font-size:11px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:1px;}
+
+/* SECTION */
+section{padding:60px 24px;max-width:640px;margin:0 auto;}
+.section-label{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;}
+.section-title{font-size:28px;font-weight:900;margin-bottom:16px;line-height:1.2;}
+.section-desc{color:var(--muted);font-size:14px;line-height:1.8;}
+
+/* PRODUCTS */
+.products{padding:60px 24px;max-width:640px;margin:0 auto;}
+.product-grid{display:grid;gap:12px;margin-top:32px;}
+.product-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;display:flex;align-items:flex-start;gap:16px;transition:border-color 0.2s;}
+.product-card:hover{border-color:var(--accent);}
+.product-icon{font-size:24px;min-width:40px;}
+.product-name{font-size:15px;font-weight:700;margin-bottom:4px;}
+.product-desc{font-size:13px;color:var(--muted);}
+.product-tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;margin-top:8px;font-weight:700;}
+.tag-live{background:rgba(0,255,136,0.1);color:var(--accent);border:1px solid rgba(0,255,136,0.3);}
+.tag-soon{background:rgba(255,255,255,0.05);color:var(--muted);border:1px solid var(--border);}
+
+/* HOW */
+.steps{margin-top:32px;display:grid;gap:16px;}
+.step{display:flex;gap:16px;align-items:flex-start;}
+.step-num{min-width:32px;height:32px;background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--accent);}
+.step-text{font-size:14px;color:var(--muted);padding-top:6px;}
+.step-text strong{color:var(--text);}
+
+/* BUILT ON */
+.built-on{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin:0 24px;text-align:center;}
+.built-on p{font-size:13px;color:var(--muted);margin-top:8px;}
+.arc-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,255,136,0.05);border:1px solid rgba(0,255,136,0.2);border-radius:8px;padding:10px 20px;margin-top:16px;}
+.arc-dot{width:8px;height:8px;background:var(--accent);border-radius:50%;}
+
+/* CTA */
+.cta{padding:60px 24px;text-align:center;max-width:640px;margin:0 auto;}
+.cta h2{font-size:28px;font-weight:900;margin-bottom:12px;}
+.cta p{color:var(--muted);font-size:14px;margin-bottom:28px;}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:24px;text-align:center;font-size:12px;color:var(--muted);}
+footer a{color:var(--accent);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Kebs<span>Protocol</span></div>
+  <div class="nav-links">
+    <a href="#products">Products</a>
+    <a href="#how">How it works</a>
+  </div>
+  <a href="https://creatorpay-agent.vercel.app" class="nav-cta">Launch App</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">⚡ Agentic Commerce on Arc</div>
+  <h1>Money that<br><span>moves itself.</span></h1>
+  <p>Kebs Protocol is the autonomous commerce layer on Arc. We're building exactly what Circle built Arc for — smart contracts that trigger USDC payments automatically. No approvals. No middlemen. No delays.</p>
+  <div class="hero-btns">
+    <a href="https://creatorpay-agent.vercel.app" class="btn-primary">Try CreatorPay</a>
+    <a href="#products" class="btn-outline">See all products</a>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat-value">$0</div>
+    <div class="stat-label">Extra gas tokens</div>
+  </div>
+  <div class="stat">
+    <div class="stat-value">&lt;1s</div>
+    <div class="stat-label">Settlement time</div>
+  </div>
+  <div class="stat">
+    <div class="stat-value">100%</div>
+    <div class="stat-label">On-chain proof</div>
+  </div>
+</div>
+
+<section id="problem">
+  <div class="section-label">The problem</div>
+  <div class="section-title">Traditional payments wait for humans.</div>
+  <div class="section-desc">
+    Invoices sit in inboxes. Approvals take days. Payments arrive weeks late — or not at all. The creator economy, the gig economy, and global commerce all share the same broken payment rails.<br><br>
+    Kebs Protocol replaces the human in the middle with a smart contract. Condition met → payment triggered → USDC delivered. Instantly.
+  </div>
+</section>
+
+<div class="products" id="products">
+  <div class="section-label">Products</div>
+  <div class="section-title">The autonomous commerce suite.</div>
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-icon">⚡</div>
+      <div>
+        <div class="product-name">CreatorPay</div>
+        <div class="product-desc">Automated USDC payroll for content creators. Engagements trigger payouts — no invoice needed.</div>
+        <span class="product-tag tag-live">Live on Testnet</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🛡️</div>
+      <div>
+        <div class="product-name">FraudWatch</div>
+        <div class="product-desc">On-chain fraud detection and USDC escrow freeze. Flag bad actors before money moves.</div>
+        <span class="product-tag tag-live">Live on Testnet</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🌊</div>
+      <div>
+        <div class="product-name">StreamPay</div>
+        <div class="product-desc">Stream USDC per second to contractors and employees. Stop paying by invoice, start paying by time.</div>
+        <span class="product-tag tag-soon">Coming Soon</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🔒</div>
+      <div>
+        <div class="product-name">EscrowAuto</div>
+        <div class="product-desc">Release funds automatically when on-chain conditions are met. Trustless commerce for everyone.</div>
+        <span class="product-tag tag-soon">Coming Soon</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="section-label">How it works</div>
+  <div class="section-title">Three steps. Zero friction.</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text"><strong>Set the condition.</strong> Define what triggers a payment — engagements, delivery, time, or any on-chain event.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text"><strong>Fund the pool.</strong> Deposit USDC into the smart contract. It sits there until the condition is met.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text"><strong>Contract executes.</strong> Condition met → USDC moves instantly. On-chain proof of every transaction.</div>
+    </div>
+  </div>
+</section>
+
+<div class="built-on">
+  <div class="section-label">Infrastructure</div>
+  <div class="arc-badge">
+    <div class="arc-dot"></div>
+    <span>Built on Arc — USDC native L1</span>
+  </div>
+  <p>Arc uses USDC as native gas. No ETH. No volatile fees. Just dollars moving at internet speed with sub-second finality.</p>
+</div>
+
+<div class="cta">
+  <h2>Start with CreatorPay.</h2>
+  <p>The first autonomous payment product in the Kebs Protocol suite. Live on Arc Testnet now.</p>
+  <a href="https://creatorpay-agent.vercel.app" class="btn-primary">Launch CreatorPay →</a>
+</div>
+
+<footer>
+  <p>Kebs Protocol — Autonomous Commerce on <a href="https://arc.io" target="_blank">@arc</a> &nbsp;|&nbsp; Built by <a href="https://twitter.com/Mrkebs" target="_blank">@Mrkebs</a></p>
+</footer>
+
+</body>
+</html>
